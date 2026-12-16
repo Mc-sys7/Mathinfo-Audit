@@ -7,44 +7,44 @@ REF="/root/mathinfo_passwords.txt"
 JOHN="/opt/john-jumbo/run/john"
 WORDLIST="/opt/mathinfo-audit/rockyou_small.txt"
 
-# 1. Vérification root
-if [ "$EUID" -ne 0 ]; then
+# Vérification root
+if [ "$EUID" -ne 0 ]; then # Si on a pas les droit admin fin du programme
     echo "Erreur : utilisez sudo"
     exit 1
 fi
 
-mkdir -p /logs
+mkdir -p /logs # si le repertoir logs n'est pas present le crée
 
-# 2. Choix de l'utilisateur
-if [ "$1" = "-u" ]; then
+# utilisateur
+if [ "$1" = "-u" ]; then # si un nom d'utillisateur est donner au lancement de la commande faire une audit sur lui
     USERS=$(awk -F: -v u="$2" '$1==u {print $1}' /etc/shadow)
 else
-    USERS=$(awk -F: '{print $1}' /etc/shadow)
+    USERS=$(awk -F: '{print $1}' /etc/shadow) #Sinon cherhcer dans /etc/shadow le nom du user
 fi
 
-# 3. Création du rapport
+# rapport
 echo "===== AUDIT MATHINFO =====" > "$LOG"
 echo "Date : $(date)" >> "$LOG"
 
-# 4. Analyse des comptes
+# audit comptes
 for USER in $USERS
 do
-    HASH=$(awk -F: -v u="$USER" '$1==u {print $2}' /etc/shadow)
-    PASSWORD=$(awk -F: -v u="$USER" '$1==u {print $2}' "$REF")
-    SHELL_USER=$(getent passwd "$USER" | cut -d: -f7)
+    HASH=$(awk -F: -v u="$USER" '$1==u {print $2}' /etc/shadow)  #nous cherchons le hash 
+    PASSWORD=$(awk -F: -v u="$USER" '$1==u {print $2}' "$REF") #nous cherhcons le password
+    SHELL_USER=$(getent passwd "$USER" | cut -d: -f7) #nous cherchons le shell
 
     echo >> "$LOG"
     echo "$USER | $SHELL_USER" >> "$LOG"
 
-    if [ -z "$HASH" ]; then
+    if [ -z "$HASH" ]; then #si hash non trouver = critique 
         echo "Statut : CRITIQUE - HASH VIDE" >> "$LOG"
         continue
-    elif [[ "$HASH" == !* || "$HASH" == \** ]]; then
+    elif [[ "$HASH" == !* || "$HASH" == \** ]]; then # si hash = a !* et \** = verouiller
         echo "Statut : COMPTE VERROUILLE" >> "$LOG"
         continue
     fi
 
-    # Vérification des règles
+    # règles
     SCORE=0
     PROBLEMS=""
 

@@ -3,6 +3,7 @@
 # Installation de l'environnement Mathinfo Audit
 
 set -e
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "===== INSTALLATION MATHINFO AUDIT ====="
 
@@ -42,9 +43,9 @@ echo "[5/6] Préparation des répertoires..."
 mkdir -p /opt/mathinfo-audit
 mkdir -p /logs
 
-cp "$(dirname "$0")/pw_audit.sh" /opt/mathinfo-audit/
-cp "$(dirname "$0")/create_user.sh" /opt/mathinfo-audit/
-cp "$(dirname "$0")/rockyou_small.txt" /opt/mathinfo-audit/
+cp "$SCRIPT_DIR/pw_audit.sh" /opt/mathinfo-audit/
+cp "$SCRIPT_DIR/create_user.sh" /opt/mathinfo-audit/
+cp "$SCRIPT_DIR/rockyou_small.txt" /opt/mathinfo-audit/
 
 chmod +x /opt/mathinfo-audit/*.sh
 chmod 600 /opt/mathinfo-audit/rockyou_small.txt

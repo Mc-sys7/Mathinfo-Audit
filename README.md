@@ -22,6 +22,12 @@ Cloner le dépôt :
 git clone https://github.com/Mc-sys7/Mathinfo-Audit.git
 ```
 
+Ce mettre dans le répertoire projet 
+
+```bash
+cd Mathinfo-Audit/
+```
+
 lancer :
 
 ```bash

@@ -6,7 +6,7 @@ set -e
 
 echo "===== INSTALLATION MATHINFO AUDIT ====="
 
-# Vérification des droits root
+# Vérification des droits admin
 if [ "$EUID" -ne 0 ]; then
     echo "Erreur : lancez le script avec sudo."
     exit 1

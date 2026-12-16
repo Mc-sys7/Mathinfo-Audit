@@ -79,7 +79,6 @@ do
     else
         echo "Statut : CRITIQUE" >> "$LOG"
         echo "Problèmes : $PROBLEMS" >> "$LOG"
-        echo "Suggestion : V7!qR2#vLp9@X" >> "$LOG"
     fi
 
     # Test John

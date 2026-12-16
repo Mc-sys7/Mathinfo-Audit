@@ -2,7 +2,6 @@
 
 # ==========================================
 # MATHINFO - CREATION DES UTILISATEURS
-# Projet 2.6 - Audit des mots de passe
 # ==========================================
 
 LOG="/logs/user_creation.log"
@@ -21,7 +20,7 @@ log() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" | tee -a "$LOG"
 }
 
-# 15 mots de passe conformes
+# 15 mots de passe bon
 strong_passwords=(
     "Violet!72Nuage"
     "Cactus#84Lune"
@@ -40,7 +39,7 @@ strong_passwords=(
     "Bureau@31Digital"
 )
 
-# 15 mots de passe volontairement faibles
+# 15 mots de passe  faibles
 weak_passwords=(
     "Bonjour"
     "1234"
@@ -59,7 +58,7 @@ weak_passwords=(
     "Mathinfo"
 )
 
-# Fichier de référence protégé
+# Fichier de référence 
 REF="/root/mathinfo_passwords.txt"
 : > "$REF"
 
@@ -113,7 +112,7 @@ for i in $(seq -w 1 30); do
 
 done
 
-# Verrouillage d'un compte pour tester le contrôle !
+# Verrouillage d'un compte
 if id "audit30" &>/dev/null; then
     passwd -l audit30 >/dev/null
     log "TEST : audit30 verrouillé volontairement."

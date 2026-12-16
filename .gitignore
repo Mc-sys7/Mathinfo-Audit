@@ -1,0 +1,5 @@
+*.log
+*.pot
+*.hash
+*.tmp
+mathinfo_passwords.txt

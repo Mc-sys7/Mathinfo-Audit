@@ -115,7 +115,7 @@ done
 # Verrouillage d'un compte
 if id "audit30" &>/dev/null; then
     passwd -l audit30 >/dev/null
-    log "TEST : audit30 verrouillé volontairement."
+    log "TEST : audit30 verrouillé"
 fi
 
 log "========== FIN CREATION =========="

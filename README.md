@@ -16,7 +16,13 @@ Projet Bash d'auditer les mots de passe des comptes locaux.
 
 ## Installation
 
-Cloner le dépôt puis lancer :
+Cloner le dépôt : 
+
+```bash
+git clone https://github.com/Mc-sys7/Mathinfo-Audit.git
+```
+
+lancer :
 
 ```bash
 sudo bash install.sh
@@ -33,7 +39,7 @@ sudo bash /opt/mathinfo-audit/create_user.sh
 Pour un utilisateur :
 
 ```bash
-sudo /opt/mathinfo-audit/pw_audit.sh audit25
+sudo /opt/mathinfo-audit/pw_audit.sh -u audit25
 ```
 
 Pour tous les utilisateurs :
@@ -46,7 +52,7 @@ sudo /opt/mathinfo-audit/pw_audit.sh
 
 Le rapport est généré dans :
 
-`/logs/pw_audit.log`
+`cat /logs/pw_audit.log`
 
 ## Environnement
 

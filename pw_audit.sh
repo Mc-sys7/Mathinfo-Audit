@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # Audit des mots de passe Mathinfo
-
 LOG="/logs/pw_audit.log"
 REF="/root/mathinfo_passwords.txt"
 JOHN="/opt/john-jumbo/run/john"
